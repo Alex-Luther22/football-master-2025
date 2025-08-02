@@ -391,7 +391,7 @@ async def get_user_statistics(user_id: str):
     if not profile:
         raise HTTPException(status_code=404, detail="User not found")
     
-    matches = await db_manager.get_user_matches(user_id)
+    matches = await db_manager.get_matches_by_player(user_id)
     
     # Calculate additional stats
     total_goals = sum(match.statistics.get("goals_scored", 0) for match in matches if match.statistics)

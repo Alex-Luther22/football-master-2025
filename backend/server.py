@@ -306,7 +306,7 @@ async def get_user_achievements(user_id: str):
 async def unlock_achievement(user_id: str, achievement_id: str):
     """Unlock an achievement for a user"""
     try:
-        await db_manager.update_user_achievement(user_id, achievement_id)
+        await db_manager.unlock_achievement(user_id, achievement_id)
         return {"message": "Achievement unlocked successfully"}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))

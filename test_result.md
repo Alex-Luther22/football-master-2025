@@ -23,11 +23,14 @@ backend:
     file: "server.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
           comment: "API completa funcionando con equipos y jugadores ficticios sin copyright"
+        - working: "testing"
+          agent: "main"
+          comment: "Iniciando testing completo de todos los endpoints REST"
 
   - task: "Base de datos con equipos y jugadores ficticios"
     implemented: true
@@ -35,11 +38,14 @@ backend:
     file: "database.py"
     stuck_count: 0
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
           comment: "50+ equipos y 1500+ jugadores ficticios implementados sin problemas de copyright"
+        - working: "testing"
+          agent: "main"
+          comment: "Verificando integridad de datos y funcionamiento de MongoDB"
 
   - task: "Sistema de logros"
     implemented: true
@@ -47,11 +53,14 @@ backend:
     file: "database.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
           comment: "50+ logros implementados y funcionando"
+        - working: "testing"
+          agent: "main"
+          comment: "Testing completo del sistema de achievements"
 
   - task: "Sistema de estadísticas"
     implemented: true
@@ -59,11 +68,14 @@ backend:
     file: "database.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
           comment: "Estadísticas completas de equipos y jugadores"
+        - working: "testing"
+          agent: "main"
+          comment: "Verificando cálculos y visualización de estadísticas"
 
 frontend:
   - task: "Dashboard web complementario"

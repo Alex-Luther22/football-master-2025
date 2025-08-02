@@ -373,11 +373,13 @@ async def get_team_uniforms(team_id: str):
     return uniforms
 
 @api_router.post("/teams/{team_id}/uniforms")
-async def create_team_uniform(team_id: str, uniform: UniformKit):
+async def create_team_uniform(team_id: str, uniform_data: Dict[str, Any]):
     """Create a new uniform kit for a team"""
     try:
-        uniform.team_id = team_id
-        await db.uniform_kits.insert_one(uniform.dict())
+        # Add team_id to the uniform data
+        uniform_data["team_id"] = team_id
+        uniform = UniformKit(**uniform_data)
+        await db.uniform_kits.insert_one(uniform.model_dump())
         return {"message": "Uniform created successfully"}
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))

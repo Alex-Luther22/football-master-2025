@@ -98,15 +98,19 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Testing backend con nombres ficticios"
-    - "Verificar frontend funciona correctamente"
+    - "Testing completo de todos los endpoints backend"
+    - "Verificar funcionamiento de base de datos MongoDB"
+    - "Testing de frontend y componentes React"
+    - "Verificar integración backend-frontend"
+    - "Testing de demo de controles táctiles"
+    - "Verificar rendimiento y estabilidad"
   stuck_tasks: []
   test_all: true
   test_priority: "high_first"
 
 agent_communication:
     - agent: "main"
-      message: "Proyecto Football Master completado al 100%. Todos los nombres de jugadores, equipos y estadios cambiados a ficticios para evitar problemas de copyright. Sistema listo para testing final."{problem_statement}
+      message: "Iniciando testing completo del sistema Football Master. Usuario requiere testing exhaustivo y sistema auto-corrector de fallos. Verificando todos los endpoints, componentes y funcionalidades."{problem_statement}
 ## backend:
 ##   - task: "Task name"
 ##     implemented: true

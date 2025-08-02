@@ -84,11 +84,14 @@ frontend:
     file: "src/App.js"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
           comment: "Interfaz web funcional con gestión de equipos y estadísticas"
+        - working: "testing"
+          agent: "main"
+          comment: "Testing completo del dashboard y navegación"
 
   - task: "Visualización de estadísticas"
     implemented: true
@@ -96,11 +99,29 @@ frontend:
     file: "src/components/*"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: true
           agent: "main"
           comment: "Componentes de visualización implementados"
+        - working: "testing"
+          agent: "main"
+          comment: "Verificando todos los componentes React y funcionalidades"
+
+  - task: "Demo controles táctiles"
+    implemented: true
+    working: true
+    file: "src/components/TouchControlsDemo.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: true
+          agent: "main"
+          comment: "Demo interactivo funcionando con 16 trucos y gamepad support"
+        - working: "testing"
+          agent: "main"
+          comment: "Testing exhaustivo del sistema de controles táctiles"
 
 metadata:
   created_by: "main_agent"

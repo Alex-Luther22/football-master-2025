@@ -757,7 +757,7 @@ class DatabaseManager:
     # CRUD Operations for Matches
     async def create_match(self, match: Match) -> str:
         result = await self.db.matches.insert_one(match.model_dump())
-        return str(result.inserted_id)
+        return match.id
     
     async def get_match(self, match_id: str) -> Optional[Match]:
         match_data = await self.db.matches.find_one({"id": match_id})

@@ -683,7 +683,7 @@ class DatabaseManager:
     # CRUD Operations for Teams
     async def create_team(self, team: Team) -> str:
         result = await self.db.teams.insert_one(team.model_dump())
-        return str(result.inserted_id)
+        return team.id
     
     async def get_team(self, team_id: str) -> Optional[Team]:
         team_data = await self.db.teams.find_one({"id": team_id})

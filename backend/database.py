@@ -737,7 +737,7 @@ class DatabaseManager:
     # CRUD Operations for User Profiles
     async def create_user_profile(self, profile: UserProfile) -> str:
         result = await self.db.user_profiles.insert_one(profile.model_dump())
-        return str(result.inserted_id)
+        return profile.id
     
     async def get_user_profile(self, user_id: str) -> Optional[UserProfile]:
         profile_data = await self.db.user_profiles.find_one({"id": user_id})

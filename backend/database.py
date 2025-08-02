@@ -809,7 +809,7 @@ class DatabaseManager:
     # CRUD Operations for Career Mode
     async def create_career(self, career: Career) -> str:
         result = await self.db.careers.insert_one(career.model_dump())
-        return str(result.inserted_id)
+        return career.id
     
     async def get_career(self, career_id: str) -> Optional[Career]:
         career_data = await self.db.careers.find_one({"id": career_id})

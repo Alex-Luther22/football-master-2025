@@ -788,7 +788,7 @@ class DatabaseManager:
     # CRUD Operations for Tournaments
     async def create_tournament(self, tournament: Tournament) -> str:
         result = await self.db.tournaments.insert_one(tournament.model_dump())
-        return str(result.inserted_id)
+        return tournament.id
     
     async def get_tournament(self, tournament_id: str) -> Optional[Tournament]:
         tournament_data = await self.db.tournaments.find_one({"id": tournament_id})

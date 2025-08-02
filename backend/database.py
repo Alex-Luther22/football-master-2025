@@ -718,7 +718,7 @@ class DatabaseManager:
     # CRUD Operations for Stadiums
     async def create_stadium(self, stadium: Stadium) -> str:
         result = await self.db.stadiums.insert_one(stadium.model_dump())
-        return str(result.inserted_id)
+        return stadium.id
     
     async def get_stadium(self, stadium_id: str) -> Optional[Stadium]:
         stadium_data = await self.db.stadiums.find_one({"id": stadium_id})

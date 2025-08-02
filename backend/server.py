@@ -263,7 +263,7 @@ async def create_career(career: Career):
 @api_router.get("/users/{user_id}/career", response_model=Career)
 async def get_user_career(user_id: str):
     """Get user's career"""
-    career = await db_manager.get_user_career(user_id)
+    career = await db_manager.get_career_by_user(user_id)
     if not career:
         raise HTTPException(status_code=404, detail="Career not found")
     return career
